@@ -1,73 +1,113 @@
 # PDF Text Extraction & Chunking App
 
-A beginner-friendly Streamlit application that extracts text from PDF files and divides it into word-based chunks with overlap.
+A beginner-friendly Streamlit application that extracts text from PDF files and divides it into smaller word-based chunks with overlap.
+
+
+
+> **Project Explanation Video:**  
+> [Click here to watch the complete project explanation](https://drive.google.com/file/d/1Clz8MVQdpn1fRUCMbVQqJgdKkRqU1Uz8/view?usp=sharing)
+
 
 ## Features
 
-- Upload a PDF file
-- Extract text page by page using PyPDF
-- View the combined extracted text
-- Configure chunk size and overlap
-- View generated chunks
-- Download extracted text as TXT
-- Download chunk records as JSON
-- View page-by-page character counts
+- Upload a PDF file.
+- Extract text page by page using PyPDF.
+- View combined extracted text.
+- Configure chunk size and overlap.
+- View generated text chunks.
+- Download extracted text as TXT.
+- Download chunk records as JSON.
+- View page-by-page character counts.
 
-## Project structure
+## Technologies Used
+
+- Python
+- Streamlit
+- PyPDF
+
+## Project Structure
 
 ```text
 pdf_chunking_streamlit/
+│
 ├── app.py
 ├── requirements.txt
 └── README.md
 ```
 
-## Setup on Windows (PowerShell)
+## Installation and Setup
 
-Open the project folder in VS Code.
+### 1. Clone the repository
 
-### 1. Create a virtual environment
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-```powershell
+### 2. Open the project folder
+
+```bash
+cd pdf_chunking_streamlit
+```
+
+### 3. Create a virtual environment
+
+```bash
 py -m venv .venv
 ```
 
-### 2. Activate it
+### 4. Activate the virtual environment
+
+For Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation, use this command for the current terminal session:
+If PowerShell blocks activation, run:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install packages
+### 5. Install required libraries
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the Streamlit app
+### 6. Run the Streamlit application
 
-```powershell
+```bash
 streamlit run app.py
 ```
 
-The app will open in your browser.
+The application will open in your web browser.
 
-## Chunking example
+## Chunking Example
 
 Default settings:
 
-- Chunk size: 250 words
+- Chunk Size: 250 words
 - Overlap: 50 words
 
-The overlap repeats some words from the end of one chunk at the beginning of the next chunk. This helps preserve context between chunks.
+**What is overlap?**
 
-## Note
+Overlap means repeating some words from the previous chunk in the next chunk. It helps maintain context between chunks.
 
-PyPDF extracts selectable text. If a PDF contains only scanned page images, OCR (Optical Character Recognition) is required to extract its text.
+## How It Works
+
+1. Upload a PDF document.
+2. Extract text from each PDF page.
+3. Combine all extracted text.
+4. Divide the text into smaller chunks.
+5. Display the generated chunks.
+6. Download the extracted text or chunk records.
+
+## Important Note
+
+PyPDF extracts selectable text from PDF documents. If your PDF contains scanned images instead of selectable text, OCR (Optical Character Recognition) is required.
+
+## Author
+
+Created as a beginner-friendly Python and Streamlit project.
